@@ -1,6 +1,6 @@
 <div align="center">
 
-# LofyDownload
+# LofyDownloader
 
 **Download anything**
 
@@ -13,7 +13,7 @@ Windows’ta video, müzik ve fotoğraf indir. Bağlantıyı uygulamaya yapışt
 ## İlk indirme
 
 1. **LofyDownload-Setup.exe** dosyasını çalıştır. Kurulum, eksik olan yt-dlp, FFmpeg ve Node.js araçlarını onayınla WinGet üzerinden yükler.
-2. Başlat menüsünden **LofyDownload**’ı aç. **Video**, **Audio** veya **Image** sekmesini seç.
+2. Başlat menüsünden **LofyDownloader**’ı aç. **Video**, **Audio** veya **Image** sekmesini seç.
 3. Bağlantıyı **Paste** ile yapıştır. Kaliteyi veya biçimi seç. Kayıt klasörünü değiştirmek için **Change**’e tıkla.
 4. **Download** düğmesine bas. İndirme tamamlandığında **Open folder** ile dosyana ulaş.
 
@@ -27,17 +27,17 @@ Kullanılabilir kalite ve içerik, kaynağa göre değişir. Yalnızca indirme h
 
 ## Chrome eklentisi
 
-Eklenti Windows kurulumuyla birlikte gelir. Chrome’a bir kez eklemen yeterli.
+Eklenti Windows kurulumuyla birlikte gelir. Önceki sürümden güncellediysen mevcut eklenti klasörün korunur. Bu durumda `chrome://extensions` sayfasından eklentiyi yenileyebilirsin. Chrome’a bir kez eklemen yeterli.
 
 1. Chrome’da `chrome://extensions` adresini aç ve **Geliştirici modu**’nu etkinleştir.
 2. **Paketlenmemiş öğe yükle**’ye tıkla. Klasör seçim penceresinin adres çubuğuna aşağıdaki yolu yapıştır ve klasörü seç.
 
    ```text
-   %LOCALAPPDATA%\Programs\LofyDownload\Extension
+   %LOCALAPPDATA%\Programs\LofyDownloader\Extension
    ```
 
 3. İndirmek istediğin içeriğin bulunduğu sekmede eklentiyi aç. Gerekirse **Scan** ile yeniden tara.
-4. Listeden doğru öğeyi seç ve **Send to LofyDownload**’a tıkla.
+4. Listeden doğru öğeyi seç ve **Send to LofyDownloader**’a tıkla.
 
 **Tema seçimi** için masaüstü uygulamasında ⚙️ **Settings → Themes** bölümünü aç. Klasik mor temayı veya dokuz Hashira temasından birini seçip vurgu rengini ayarlayabilirsin. Eklenti paneli açıldığında aynı görünümü kullanır.
 
@@ -46,7 +46,7 @@ Eklenti Windows kurulumuyla birlikte gelir. Chrome’a bir kez eklemen yeterli.
 Otomatik güncelleme varsayılan olarak açıktır. Uygulama açılışta GitHub’daki son sürümü kontrol eder. Yeni sürüm varsa güncelleme kaydının imzasını ve kurulum dosyasının SHA-256 değerini doğrular. Aktif indirmeler tamamlanınca güncellemeyi kurup yeniden başlar.
 
 - **Elle kontrol** için ⚙️ **Settings → Updates → Check for updates**’i seç.
-- **Chrome eklentisini yenilemek** için güncellemeden sonra `chrome://extensions` sayfasında LofyDownload kartındaki yenile simgesine tıkla.
+- **Chrome eklentisini yenilemek** için güncellemeden sonra `chrome://extensions` sayfasında LofyDownloader kartındaki yenile simgesine tıkla.
 
 ## Sık sorulanlar
 
