@@ -1,0 +1,86 @@
+name: LofyDownload release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+    inputs:
+      draft_id:
+        description: 'Draft release ID (leave blank to verify the latest release only)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+concurrency:
+  group: lofydownload-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'lofyist0/LofyDownload-Releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify signed Windows package and publish only a requested draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ inputs.draft_id }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs'), crypto = require('node:crypto'), assert = require('node:assert/strict');
+          const key = `-----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAzgnFPwNy4ulK2YTXVXHB
+          V3tbuMnsEriF5x8FjBSajx1TwvvDNDhbNu7YxaZmrNoAsIU5Xc6/aQZrXdJ8z4Hp
+          fy9BXQySvGKDHRVOZzf0Zdalax7YQ0ojJ5MT2Hez3EOmHxHJFw9sGqTx2xf/GxyA
+          qXybnSlhxXSAHck1Q/vk26FjDmmThnDDl/nYS6Tea2J4aCEr5bkFKuPvIczs0lCj
+          nfr3XGxGzoeLkr4WY73WCm++eZ2gAkvcpI5vb3FMAzCFNNZh1f52Lvp7iJzEPHg3
+          l6J8GN2q+6jk3g8tn279err5bSoxglUiIkSDECLwMF2Hi4hDMCJ/Lt+PLDDMNaeM
+          FxWZkreWGnQyiPyl3M+ivqtMuPErQPti6fZnlFJHsnUkvbK5496qGC1xELpDG2CF
+          7rRRBksYt0ft9k5caFIWD58nyoJoiUfaZI6kEqwpUp/wOiDG3AieFH7OBYTuA0Ow
+          2EcPcpalJt/waEWZl5jNOD1/mDWCu2thAAAF5vIHucUZAgMBAAE=
+          -----END PUBLIC KEY-----`;
+          const verify = (tag, json, exe) => {
+            assert.match(tag, /^v(?:0|[1-9]\d{0,3})(?:\.(?:0|[1-9]\d{0,3})){2}$/);
+            assert(json.length <= 32768 && exe.length <= 180000000);
+            const {version, sha256, notes, signature} = JSON.parse(json.toString('utf8'));
+            assert.equal(version, tag.slice(1));
+            assert(typeof notes === 'string' && notes.length <= 4000);
+            assert.equal(crypto.createHash('sha256').update(exe).digest('hex'), sha256);
+            const data = ['LofyDownload/Windows/x64',version,sha256,notes].join('\n');
+            assert(crypto.verify('RSA-SHA256',Buffer.from(data),key,Buffer.from(signature,'base64')), 'Invalid signature');
+            console.log(tag + ' verified: ' + sha256);
+          };
+          if (process.argv[2]) {
+            verify(process.argv[2],fs.readFileSync('lofy.json'),fs.readFileSync('LofyDownload-Setup.exe'));
+          } else {
+            const {execFileSync} = require('node:child_process');
+            const repo = 'lofyist0/LofyDownload-Releases';
+            const api = (...args) => execFileSync('gh',['api','repos/'+repo+'/releases/'+args[0],...args.slice(1)],{maxBuffer:181000000});
+            const get = id => JSON.parse(api(id).toString());
+            const id = process.env.DRAFT_ID || 'latest';
+            const publish = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && id !== 'latest';
+            assert(id === 'latest' || (publish && /^\d+$/.test(id)));
+            const release = get(id);
+            assert.equal(release.draft,publish);
+            assert.equal(release.prerelease,false);
+            assert.equal(release.assets.length,2);
+            const read = (name,max) => {
+              const file = release.assets.find(a => a.name === name);
+              assert(file && file.state === 'uploaded' && file.size > 0 && file.size <= max);
+              const bytes = api('assets/'+file.id,'-H','Accept: application/octet-stream');
+              assert.equal(bytes.length,file.size);
+              return bytes;
+            };
+            verify(release.tag_name,read('lofy.json',32768),read('LofyDownload-Setup.exe',180000000));
+            if (publish) {
+              const rank = tag => tag.slice(1).split('.').reduce((n,v)=>n*10000+Number(v),0);
+              assert(rank(release.tag_name) > rank(get('latest').tag_name),'Version must increase');
+              assert.equal(release.target_commitish,'main');
+              const snapshot = r => JSON.stringify([r.tag_name,r.target_commitish,r.draft,r.prerelease,r.assets.map(a=>[a.id,a.name,a.digest,a.state])]);
+              assert.equal(snapshot(get(id)),snapshot(release));
+              api(id,'-X','PATCH','-F','draft=false','-f','make_latest=true');
+              assert.equal(get('latest').id,release.id);
+              console.log('Published '+release.tag_name);
+            }
+          }
+          NODE
