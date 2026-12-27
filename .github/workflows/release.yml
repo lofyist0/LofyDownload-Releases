@@ -29,15 +29,15 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs'), crypto = require('node:crypto'), assert = require('node:assert/strict');
           const key = `-----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAzgnFPwNy4ulK2YTXVXHB
-          V3tbuMnsEriF5x8FjBSajx1TwvvDNDhbNu7YxaZmrNoAsIU5Xc6/aQZrXdJ8z4Hp
-          fy9BXQySvGKDHRVOZzf0Zdalax7YQ0ojJ5MT2Hez3EOmHxHJFw9sGqTx2xf/GxyA
-          qXybnSlhxXSAHck1Q/vk26FjDmmThnDDl/nYS6Tea2J4aCEr5bkFKuPvIczs0lCj
-          nfr3XGxGzoeLkr4WY73WCm++eZ2gAkvcpI5vb3FMAzCFNNZh1f52Lvp7iJzEPHg3
-          l6J8GN2q+6jk3g8tn279err5bSoxglUiIkSDECLwMF2Hi4hDMCJ/Lt+PLDDMNaeM
-          FxWZkreWGnQyiPyl3M+ivqtMuPErQPti6fZnlFJHsnUkvbK5496qGC1xELpDG2CF
-          7rRRBksYt0ft9k5caFIWD58nyoJoiUfaZI6kEqwpUp/wOiDG3AieFH7OBYTuA0Ow
-          2EcPcpalJt/waEWZl5jNOD1/mDWCu2thAAAF5vIHucUZAgMBAAE=
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA1/HtwH01eKHDPwuVnRqT
+          PXuKYd1DVnJbLG+nhN10tp9y0lk0CmVbckEeDAyiYnqL6+Xyw0dtAdz73nSoX7Ku
+          ObTLl61sbLeKi0Znd/o5fTIJokgkM9H/UXQg+8NUjKRFcb36f0M9wgb5UylXCS9h
+          h+1j3lzi7QNyLjqt8E5vst93xo34Dv5IQ72429JVIYYj+yUuEXqSZEXUDnLBIrWQ
+          xZPAqXEJlSnbrTpfos+FXd52cPoZ5z7QiTBC1C87kDCcr5TWZBEkZ4eY1KopwFDQ
+          U8RU9zKg876r/UtvoiJ1b8bmu0xvxjcxzUWKz8lv5aaUhWJ9iTKRWC+Co8iveSvb
+          mONZFGJwCPyIbvSdwuNNSU3UJ7Ul1soSL3csqc9vKuhVivau7UDfKQyBkCB1BuwK
+          mdaXtUwpSrKXfOutKX2FuxmyQjA8s3Bsd35LJoqTc3Rydkoetk3X83NHhTNQvZZT
+          A8Nr8Q1XYvDITq/ymOmft0N/aCeAQ176sOOMRHHTwzzjAgMBAAE=
           -----END PUBLIC KEY-----`;
           const verify = (tag, json, exe) => {
             assert.match(tag, /^v(?:0|[1-9]\d{0,3})(?:\.(?:0|[1-9]\d{0,3})){2}$/);
